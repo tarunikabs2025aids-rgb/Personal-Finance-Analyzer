@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AuraFinance Premium Financial Analysis and Valuation Dashboard">
+    <title>AuraFinance - Financial Analytics Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js CDN for beautiful interactive charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="logo-text">AuraFinance</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li>
+                    <div class="nav-item active" data-view="overview">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="9"></rect>
+                            <rect x="14" y="3" width="7" height="5"></rect>
+                            <rect x="14" y="12" width="7" height="9"></rect>
+                            <rect x="3" y="16" width="7" height="5"></rect>
+                        </svg>
+                        <span>Dashboard</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="nav-item" data-view="explorer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                        <span>Market Explorer</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="nav-item" data-view="statements">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <span>Financials</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="nav-item" data-view="dcf">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                            <line x1="12" y1="4" x2="12" y2="20"></line>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                        </svg>
+                        <span>DCF Valuation</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="nav-item" data-view="insights">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <span>AI Insights</span>
+                    </div>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <div class="connection-status" id="connection-indicator"></div>
+                <span class="connection-text" id="connection-status-text">Connecting to server...</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-content">
+            <!-- Header with ticker tape -->
+            <header>
+                <div class="ticker-wrap">
+                    <div class="ticker" id="header-ticker-tape">
+                        <!-- Populated by JavaScript -->
+                        <span class="ticker-item"><span class="ticker-symbol">LOADING...</span></span>
+                    </div>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="user-profile">
+                        <div class="user-avatar">U</div>
+                        <span class="user-name">Guest Investor</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- VIEW: OVERVIEW (DASHBOARD) -->
+            <div class="view-container active" id="view-overview">
+                <div class="view-header">
+                    <h1 class="view-title">Executive Dashboard</h1>
+                    <p class="view-subtitle">High-level financial summaries, portfolio allocations, and market performance</p>
+                </div>
+                
+                <!-- Summary Metrics -->
+                <div class="grid-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Portfolio Net Worth</span>
+                            <span class="trend up">+4.8%</span>
+                        </div>
+                        <div class="card-value">$248,530.00</div>
+                        <div class="card-subtext">+$11,385.12 this month</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Active Investments</span>
+                        </div>
+                        <div class="card-value">5 Assets</div>
+                        <div class="card-subtext">AAPL, MSFT, TSLA, NVDA, GOOGL</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Daily Profit/Loss</span>
+                            <span class="trend up" id="day-pl-trend">+1.25%</span>
+                        </div>
+                        <div class="card-value" id="day-pl-value">+$3,074.80</div>
+                        <div class="card-subtext">Based on today's closing prices</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Valuation Discrepancy</span>
+                            <span class="trend up">2 Underpriced</span>
+                        </div>
+                        <div class="card-value" style="color: var(--accent);">+14.2% Avg</div>
+                        <div class="card-subtext">Opportunities identified by DCF</div>
+                    </div>
+                </div>
+                
+                <!-- Portfolio Allocations -->
+                <div class="portfolio-layout">
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Portfolio Allocation & Value</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="portfolioAllocationChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Asset Breakdown</span>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 4px;" id="portfolio-asset-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Market Movements -->
+                <div class="card" style="margin-top: 24px;">
+                    <div class="card-header">
+                        <span class="card-title">Watchlist Snapshot</span>
+                        <button class="btn-primary" onclick="app.switchView('explorer')">Explore Markets</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Ticker</th>
+                                    <th>Company Name</th>
+                                    <th>Market Price</th>
+                                    <th>Change (24h)</th>
+                                    <th>Market Cap</th>
+                                    <th>Beta</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="overview-watchlist-tbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: MARKET EXPLORER -->
+            <div class="view-container" id="view-explorer">
+                <div class="view-header">
+                    <h1 class="view-title">Market Explorer</h1>
+                    <p class="view-subtitle">Examine stock histories, indicators, profiles, and historical statistics</p>
+                </div>
+                
+                <div class="controls-row">
+                    <div class="select-wrapper">
+                        <select class="ticker-selector" id="explorer-ticker-select">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="timeframe-selector">
+                        <button class="timeframe-btn" data-days="30">1M</button>
+                        <button class="timeframe-btn" data-days="90">3M</button>
+                        <button class="timeframe-btn active" data-days="180">6M</button>
+                        <button class="timeframe-btn" data-days="365">1Y</button>
+                    </div>
+                </div>
+                
+                <div class="grid-3">
+                    <!-- Historical Chart -->
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <span class="card-title" id="explorer-chart-title">Stock Price History</span>
+                            <span class="trend" id="explorer-price-change-trend">+0.0%</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="stockHistoricalChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Company Profile Summary -->
+                    <div class="card">
+                        <div class="card-header">
+                            <span class="card-title">Company Profile</span>
+                        </div>
+                        <h2 id="company-profile-name" style="font-family: var(--font-heading); margin-bottom: 8px; font-size: 20px;">Company Name</h2>
+                        <div id="company-profile-sector" style="font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 16px; text-transform: uppercase;">SECTOR</div>
+                        <p id="company-profile-desc" style="font-size: 13px; line-height: 1.6; color: var(--text-secondary); margin-bottom: 20px;">Description goes here...</p>
+                        
+                        <div class="metric-row">
+                            <span class="metric-label">Shares Outstanding</span>
+                            <span class="metric-value" id="company-metric-shares">0.00B</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Beta (Volatility vs Index)</span>
+                            <span class="metric-value" id="company-metric-beta">0.00</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">Current Quote</span>
+                            <span class="metric-value" id="company-metric-price" style="color: #ffffff; font-weight: 700;">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: FINANCIAL STATEMENTS -->
+            <div class="view-container" id="view-statements">
+                <div class="view-header">
+                    <h1 class="view-title">Financial Statements</h1>
+                    <p class="view-subtitle">Audit balance sheets, income statements, and cash flows over the last 5 years</p>
+                </div>
+                
+                <div class="controls-row">
+                    <div class="select-wrapper">
+                        <select class="ticker-selector" id="statements-ticker-select">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="window.print()">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Export Report
+                    </button>
+                </div>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" data-statement="income_statement">Income Statement</button>
+                    <button class="tab-btn" data-statement="balance_sheet">Balance Sheet</button>
+                    <button class="tab-btn" data-statement="cash_flow">Cash Flow</button>
+                </div>
+                
+                <div class="card">
+                    <div class="table-responsive">
+                        <table>
+                            <thead id="financials-table-thead">
+                                <!-- Populated dynamically -->
+                            </thead>
+                            <tbody id="financials-table-tbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: DCF VALUATION MODEL -->
+            <div class="view-container" id="view-dcf">
+                <div class="view-header">
+                    <h1 class="view-title">Discounted Cash Flow Model</h1>
+                    <p class="view-subtitle">Perform real-time valuation simulations by tweaking financial assumptions</p>
+                </div>
+                
+                <div class="controls-row">
+                    <div class="select-wrapper">
+                        <select class="ticker-selector" id="dcf-ticker-select">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="grid-dcf">
+                    <!-- Left: Interactive Inputs -->
+                    <div class="card" style="display: flex; flex-direction: column; gap: 20px;">
+                        <h3 style="font-family: var(--font-heading); font-size: 18px; margin-bottom: 8px;">Valuation Inputs</h3>
+                        
+                        <!-- Revenue Growth Slider -->
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Revenue Growth Rate (Years 1-5)</span>
+                                <span class="slider-val" id="val-rev-growth">8.0%</span>
+                            </div>
+                            <input type="range" class="custom-slider" id="slider-rev-growth" min="-5" max="30" step="0.5" value="8.0">
+                        </div>
+                        
+                        <!-- Operating Margin Slider -->
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Operating Margin</span>
+                                <span class="slider-val" id="val-opt-margin">25.0%</span>
+                            </div>
+                            <input type="range" class="custom-slider" id="slider-opt-margin" min="1" max="60" step="0.5" value="25.0">
+                        </div>
+                        
+                        <!-- Discount Rate Slider -->
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Discount Rate (WACC)</span>
+                                <span class="slider-val" id="val-wacc">7.5%</span>
+                            </div>
+                            <input type="range" class="custom-slider" id="slider-wacc" min="4" max="20" step="0.1" value="7.5">
+                        </div>
+                        
+                        <!-- Terminal Growth Rate Slider -->
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Terminal Growth Rate</span>
+                                <span class="slider-val" id="val-terminal-growth">2.5%</span>
+                            </div>
+                            <input type="range" class="custom-slider" id="slider-terminal-growth" min="0" max="6" step="0.1" value="2.5">
+                        </div>
+
+                        <!-- Tax Rate Slider -->
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Corporate Tax Rate</span>
+                                <span class="slider-val" id="val-tax-rate">21.0%</span>
+                            </div>
+                            <input type="range" class="custom-slider" id="slider-tax-rate" min="5" max="35" step="1" value="21">
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Outputs & Analysis -->
+                    <div style="display: flex; flex-direction: column; gap: 24px;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
+                            <!-- Gauge Card -->
+                            <div class="card" style="display: flex; align-items: center; justify-content: center;">
+                                <div class="gauge-box">
+                                    <svg class="gauge-svg" viewBox="0 0 200 120">
+                                        <defs>
+                                            <linearGradient id="gauge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" stop-color="var(--danger)"></stop>
+                                                <stop offset="50%" stop-color="var(--warning)"></stop>
+                                                <stop offset="100%" stop-color="var(--success)"></stop>
+                                            </linearGradient>
+                                        </defs>
+                                        <!-- Semiradial path length is ~251.2 -->
+                                        <path class="gauge-bg" d="M 20,100 A 80,80 0 0,1 180,100" />
+                                        <path class="gauge-fill" id="dcf-gauge-fill" d="M 20,100 A 80,80 0 0,1 180,100" />
+                                    </svg>
+                                    <div class="gauge-text" id="dcf-fair-value">$0.00</div>
+                                    <div class="gauge-subtext">Estimated Intrinsic Value</div>
+                                    <div class="upside-pill undervalued" id="dcf-upside-pill">+0.0% Upside</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Key Metrics Output -->
+                            <div class="card" style="display: flex; flex-direction: column; justify-content: center; gap: 16px;">
+                                <div class="metric-row">
+                                    <span class="metric-label">Market Quote</span>
+                                    <span class="metric-value" id="dcf-market-price">$0.00</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span class="metric-label">Enterprise Value (EV)</span>
+                                    <span class="metric-value" id="dcf-ev">$0.00B</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span class="metric-label">Net Debt (Debt - Cash)</span>
+                                    <span class="metric-value" id="dcf-net-debt">$0.00B</span>
+                                </div>
+                                <div class="metric-row">
+                                    <span class="metric-label">Equity Value</span>
+                                    <span class="metric-value" id="dcf-equity-val">$0.00B</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Projected FCF Table -->
+                        <div class="card">
+                            <div class="card-header">
+                                <span class="card-title">5-Year Valuation Projections (USD Millions)</span>
+                            </div>
+                            <div class="table-responsive">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Year</th>
+                                            <th>Projected Revenue</th>
+                                            <th>Projected EBIT</th>
+                                            <th>Taxes</th>
+                                            <th>Free Cash Flow</th>
+                                            <th>PV of FCF</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dcf-projection-tbody">
+                                        <!-- Populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: AI INSIGHTS -->
+            <div class="view-container" id="view-insights">
+                <div class="view-header">
+                    <h1 class="view-title">AI Financial Insights</h1>
+                    <p class="view-subtitle">Consult the intelligent assistant to review valuation details and asset comparisons</p>
+                </div>
+                
+                <div class="card">
+                    <div class="advisor-container">
+                        <div class="advisor-chat" id="chat-box-area">
+                            <div class="chat-bubble bot">
+                                Hello! I am your AI Financial Advisor. I can analyze stock valuation discrepancies, evaluate solvency and growth ratios, or run quick comparisons. 
+                                <br><br>
+                                Feel free to select a stock in the sidebar, or ask things like:
+                                <br>
+                                <strong>• "Analyze valuation metrics for AAPL"</strong>
+                                <br>
+                                <strong>• "Compare NVDA and MSFT profitability"</strong>
+                                <br>
+                                <strong>• "Explain the WACC calculation for TSLA"</strong>
+                            </div>
+                        </div>
+                        
+                        <div class="advisor-input-area">
+                            <input type="text" class="advisor-input" id="chat-user-input" placeholder="Type your financial query...">
+                            <button class="advisor-send-btn" id="chat-send-btn">Consult AI</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Frontend Application Scripts -->
+    <script src="charts.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
